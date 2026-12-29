@@ -1,11 +1,26 @@
-XB Video • Cat Catch 2.7.4
-Nguồn https://github.com/xifangczy/cat-catch/tree/33b21ba98995d01602cd289f082754fa00ccf042
-GPL-3.0, xem LICENSE. Bản chỉnh sửa 26/12/2026 dùng giao diện tiếng Việt, đổi tên, mô tả và thêm Alt+Shift+V. Mã nguồn tiện ích nằm ngay trong thư mục này.
+XB Video 2.8.0 • Chrome và Microsoft Edge 109 trở lên
 
-Giải nén và giữ nguyên thư mục. Vào edge://extensions, bật Chế độ nhà phát triển, chọn Tải tiện ích đã giải nén rồi chọn XB-Video chứa manifest.json.
-Tải lại trang, phát video rồi nhấn Alt+Shift+V hoặc mở biểu tượng tiện ích. Chọn mũi tên tải cạnh MP4. Với M3U8/MPD, mở trình phân tích và chọn chất lượng rồi tải. Nếu trùng phím, đổi tại edge://extensions/shortcuts.
-Tiện ích cần quyền trên mọi trang để phát hiện yêu cầu media. Có thể giới hạn trang trong Chi tiết tiện ích. Một số tính năng ghép/chuyển đổi dùng trang FFmpeg bên ngoài. Chỉ tải nội dung được phép. Không hỗ trợ vượt DRM. Bản cài thủ công cần cập nhật thủ công.
-Giao diện XB Video cập nhật 26/12/2026 trong popup.html, js/popup.js, js/xb.js và css/xb.css. Bấm ••• để hiện công cụ bổ sung. Với MP4, tiện ích có thể đọc một phần video để tạo hình xem trước.
-XB 26/12/2026: tắt videoFloat mặc định (init.js, video-float.js), gom các byte range Meta và xem trước khi rê chuột. Mở popup một lần để tắt nút nổi, sau đó tải lại trang video.
-XB 2.7.5 (29/12/2026) • DASH MP4 không mã hóa, hình và tiếng tách riêng. Chọn luồng → chọn chất lượng hình và tiếng → Tải MP4 có tiếng. Giữ tab mở đến khi lưu xong. Giới hạn tổng dữ liệu đầu vào 512 MB. Chỉ tải nội dung được phép.
-XB 2.7.6 • Nút Tải xuống trong danh sách cũng mở trình chọn luồng DASH. Bấm Tải MP4 có tiếng trong tab mới.
+Cài đặt
+1. Giải nén XB-Video-2.8.0.zip. Giữ nguyên thư mục XB-Video trong máy.
+2. Vào chrome://extensions hoặc edge://extensions rồi bật chế độ dành cho nhà phát triển.
+3. Nếu đang dùng bản cũ ở thư mục khác, tắt bản cũ để tránh chạy hai tiện ích.
+4. Bấm “Tải tiện ích đã giải nén”, chọn thư mục XB-Video có manifest.json.
+5. Tải lại trang chứa video và phát bài. Mở biểu tượng XB Video hoặc nhấn Alt+Shift+V.
+
+Tải MP4 từ DASH
+• Chọn độ phân giải ngay trên thẻ video và bấm “Tải xuống”. Nếu có 1080p, tiện ích chọn sẵn mức đó.
+• Có thể đóng popup. Giữ trình duyệt mở. Mở lại tiện ích trên cùng trang để xem tiến độ hoặc hủy.
+• Xem tệp đã lưu bằng Ctrl+J. Tên tệp gồm tên bài hoặc trang và mức chất lượng.
+• Nếu ảnh không hiện, vẫn có thể tải khi danh sách chất lượng đã sẵn sàng.
+• Khi liên kết hết hạn, tải lại trang gốc và phát lại trước khi thử lại.
+
+Phạm vi
+• Một tác vụ DASH mỗi lần. Hỗ trợ video theo yêu cầu có hình và tiếng MP4 tách riêng, các đoạn cùng nguồn với MPD, không mã hóa và không dùng byte range. Tổng dung lượng đầu vào tối đa 512 MB.
+• Tiện ích đọc danh sách MPD và một phần video để tạo ảnh khi mở popup. Quyền offscreen cho phép xử lý hình, tiếng và ghép MP4 ngay trên máy sau khi đóng popup.
+• Luồng HLS vẫn dùng công cụ chọn luồng riêng. Một số công cụ nâng cao khác có thể dùng dịch vụ FFmpeg bên ngoài.
+• Quyền truy cập trang web dùng để phát hiện yêu cầu media. Chỉ tải nội dung được phép. Không hỗ trợ vượt DRM.
+
+Dựa trên Cat Catch 2.7.4, giấy phép GPL-3.0 trong LICENSE.
+https://github.com/xifangczy/cat-catch/tree/33b21ba98995d01602cd289f082754fa00ccf042
+Bản tùy chỉnh ngày 29/12/2026 thêm giao diện tiếng Việt, gom đoạn video, tạo ảnh và tải DASH trực tiếp.
+Thư viện và giấy phép xem trong lib/third-party-libraries.md.
