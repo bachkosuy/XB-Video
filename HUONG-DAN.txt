@@ -1,0 +1,9 @@
+XB Video • Cat Catch 2.7.4
+Nguồn https://github.com/xifangczy/cat-catch/tree/33b21ba98995d01602cd289f082754fa00ccf042
+GPL-3.0, xem LICENSE. Bản chỉnh sửa 26/12/2026 dùng giao diện tiếng Việt, đổi tên, mô tả và thêm Alt+Shift+V. Mã nguồn tiện ích nằm ngay trong thư mục này.
+
+Giải nén và giữ nguyên thư mục. Vào edge://extensions, bật Chế độ nhà phát triển, chọn Tải tiện ích đã giải nén rồi chọn XB-Video chứa manifest.json.
+Tải lại trang, phát video rồi nhấn Alt+Shift+V hoặc mở biểu tượng tiện ích. Chọn mũi tên tải cạnh MP4. Với M3U8/MPD, mở trình phân tích và chọn chất lượng rồi tải. Nếu trùng phím, đổi tại edge://extensions/shortcuts.
+Tiện ích cần quyền trên mọi trang để phát hiện yêu cầu media. Có thể giới hạn trang trong Chi tiết tiện ích. Một số tính năng ghép/chuyển đổi dùng trang FFmpeg bên ngoài. Chỉ tải nội dung được phép. Không hỗ trợ vượt DRM. Bản cài thủ công cần cập nhật thủ công.
+Giao diện XB Video cập nhật 26/12/2026 trong popup.html, js/popup.js, js/xb.js và css/xb.css. Bấm ••• để hiện công cụ bổ sung. Với MP4, tiện ích có thể đọc một phần video để tạo hình xem trước.
+XB 26/12/2026: tắt videoFloat mặc định (init.js, video-float.js), gom các byte range Meta và xem trước khi rê chuột. Mở popup một lần để tắt nút nổi, sau đó tải lại trang video.
