@@ -156,7 +156,7 @@ function parseMPD(mpdContent) {
         }
     }
     $("#info").html(getInfo("video"));
-    showSegment("video", 0);
+    showSegment("video", 0); xbDashUI(mpdContent);
 }
 
 function showSegment(type, index) {
@@ -183,4 +183,38 @@ function getInfo(type = "audio") {
     // 返回值会被当成 HTML 显示 (本页和 m3u8 解析器) 选项的文字来自清单 需要转义
     const text = type == "audio" ? i18n.audio + ": " + $("#mpdAudioLists").find("option:selected").text() : i18n.video + ": " + $("#mpdVideoLists").find("option:selected").text();
     return escapeHtml(text);
+}
+function xbDashUI(xml) {
+    const btn=document.getElementById("xbSave"), status=document.getElementById("xbStatus");
+    if (/<(?:[\w.-]+:)?ContentProtection\b/i.test(xml)) {
+        status.textContent="Luồng có bảo vệ nội dung. Hãy dùng tùy chọn tải của nhà cung cấp.";
+        return;
+    }
+    if (!$("#mpdAudioLists").val() || !$("#mpdVideoLists").val()) return;
+    btn.hidden=false;
+    let controller;
+    btn.onclick=async ()=>{
+        if(controller){controller.abort();return;}
+        controller=new AbortController();
+        btn.textContent="Hủy tải";
+        try{
+            const [group,i]=$("#mpdAudioLists").val().split("$-bmmmd-$");
+            const video=mpdJson.playlists[$("#mpdVideoLists").val()];
+            const audio=mpdJson.mediaGroups.AUDIO.audio[group].playlists[i];
+            status.textContent="Đang chuẩn bị…";
+            const {combine}=await import("./xb-dash.mjs");
+            const buffer=await combine(video,audio,controller.signal,(n,total)=>{
+                status.textContent=n===total?"Đang ghép hình và tiếng…":"Đang tải "+n+"/"+total;
+            });
+            controller.signal.throwIfAborted();
+            const url=URL.createObjectURL(new Blob([buffer],{type:"video/mp4"}));
+            try{
+                const filename=(_title||"XB Video").replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,110)+".mp4";
+                await chrome.downloads.download({url,filename,saveAs:true});
+                status.textContent="Đã gửi MP4 tới trình duyệt. Kiểm tra trong mục Tải xuống.";
+            }finally{setTimeout(()=>URL.revokeObjectURL(url),60000);}
+        }catch(e){
+            status.textContent=controller.signal.aborted?"Đã hủy.":/HTTP 40[13]/.test(e.message)?"Truy cập bị từ chối. Mở lại bài và chọn lại luồng.":"Không thể lưu MP4. "+e.message.slice(0,140);
+        }finally{controller=null;btn.textContent="Tải MP4 có tiếng";}
+    };
 }

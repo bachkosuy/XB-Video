@@ -7,3 +7,4 @@ Tải lại trang, phát video rồi nhấn Alt+Shift+V hoặc mở biểu tư�
 Tiện ích cần quyền trên mọi trang để phát hiện yêu cầu media. Có thể giới hạn trang trong Chi tiết tiện ích. Một số tính năng ghép/chuyển đổi dùng trang FFmpeg bên ngoài. Chỉ tải nội dung được phép. Không hỗ trợ vượt DRM. Bản cài thủ công cần cập nhật thủ công.
 Giao diện XB Video cập nhật 26/12/2026 trong popup.html, js/popup.js, js/xb.js và css/xb.css. Bấm ••• để hiện công cụ bổ sung. Với MP4, tiện ích có thể đọc một phần video để tạo hình xem trước.
 XB 26/12/2026: tắt videoFloat mặc định (init.js, video-float.js), gom các byte range Meta và xem trước khi rê chuột. Mở popup một lần để tắt nút nổi, sau đó tải lại trang video.
+XB 2.7.5 (29/12/2026) • DASH MP4 không mã hóa, hình và tiếng tách riêng. Chọn luồng → chọn chất lượng hình và tiếng → Tải MP4 có tiếng. Giữ tab mở đến khi lưu xong. Giới hạn tổng dữ liệu đầu vào 512 MB. Chỉ tải nội dung được phép.
