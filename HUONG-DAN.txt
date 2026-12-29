@@ -1,13 +1,28 @@
-XB Video 2.8.0 • Chrome và Microsoft Edge 109 trở lên
+XB Video 3.2.0 • Chrome và Microsoft Edge trên máy tính
 
 Cài đặt
-1. Giải nén XB-Video-2.8.0.zip. Giữ nguyên thư mục XB-Video trong máy.
+1. Giải nén XB-Video-3.2.0.zip. Giữ nguyên thư mục XB-Video trong máy.
 2. Vào chrome://extensions hoặc edge://extensions rồi bật chế độ dành cho nhà phát triển.
 3. Nếu đang dùng bản cũ ở thư mục khác, tắt bản cũ để tránh chạy hai tiện ích.
 4. Bấm “Tải tiện ích đã giải nén”, chọn thư mục XB-Video có manifest.json.
 5. Tải lại trang chứa video và phát bài. Mở biểu tượng XB Video hoặc nhấn Alt+Shift+V.
 
-Tải MP4 từ DASH
+Tải theo khóa học trên SAPP
+1. Đăng nhập lms-pro.sapp.edu.vn, mở trang môn học hoặc chương muốn lưu.
+2. Mở XB Video, chọn “SAPP • Quét và tải khóa học”. Chọn đúng môn nếu có nhiều môn đang mở.
+3. Bấm “Chọn thư mục” và cho phép ghi vào thư mục cha. Ví dụ, chọn E:\ACCA\F8\SAPP để tiện ích tự tạo Audit and Assurance (AA) bên trong.
+4. Bấm “Quét khóa học” hoặc “Quét chương đang mở”. Danh sách gồm các Activity có biểu tượng video. Một Activity có thể có nhiều video con. Số video thực tế được cập nhật khi tải bài.
+5. Dùng mũi tên để mở từng nhóm. Đánh dấu Part, Chapter, Unit, Activity hoặc “Chọn tất cả”. Chọn chất lượng và bấm “Tải đã chọn”. Tiện ích ưu tiên mức cao nhất trong giới hạn đã chọn. Nếu mọi mức đều cao hơn, tiện ích dùng mức thấp nhất có sẵn.
+6. Giữ tab quản lý và tab SAPP do tiện ích mở trong lúc chạy. Có thể làm việc ở tab khác. Việc mở Activity có thể được SAPP ghi nhận vào lịch sử học.
+7. Khi cần, bấm “Tạm dừng” rồi “Tiếp tục”. Sau khi đóng trình duyệt, mở lại môn học và bảng tải, cấp lại quyền ghi nếu được hỏi. Video dở được tải lại từ đầu. Nút “Thử lại bài lỗi” chọn lại các bài gặp lỗi.
+
+Thư viện trên máy
+• Môn học → Part → Chapter → Unit → số Activity.số video - tên bài.mp4. Dấu hai chấm được đổi thành dấu gạch ngang cho Windows.
+• Mở Muc-luc.html để xem video ngoại tuyến. Tien-do-tai.json ghi lại tiến độ, giúp nhận diện các tệp đã tải khi quét lại vào cùng thư mục. Giữ hai tệp này cùng cây thư mục môn học. Có thể bấm “Xuất mục lục” để cập nhật thủ công.
+• Khi chạy lại, tiện ích kiểm tra dung lượng, hình, tiếng và thời lượng của các video đã ghi nhận. Video hợp lệ được bỏ qua kể cả khi đổi mức chất lượng. Nếu gặp tệp trùng tên chưa xác định, hãy kiểm tra trước khi chuyển tệp sang chỗ khác và thử lại.
+• Bảng tải xử lý lần lượt từng video DASH, tối đa ba đoạn cùng lúc. Khi báo vượt 512 MB cho một video, chọn chất lượng thấp hơn và thử lại. Khi hết phiên, đăng nhập lại. Nếu SAPP thay đổi giao diện, hãy kiểm tra lại danh sách sau khi quét.
+
+Tải MP4 từ DASH trên từng trang
 • Chọn độ phân giải ngay trên thẻ video và bấm “Tải xuống”. Nếu có 1080p, tiện ích chọn sẵn mức đó.
 • Có thể đóng popup. Giữ trình duyệt mở. Mở lại tiện ích trên cùng trang để xem tiến độ hoặc hủy.
 • Xem tệp đã lưu bằng Ctrl+J. Tên tệp gồm tên bài hoặc trang và mức chất lượng.
@@ -22,5 +37,5 @@ Phạm vi
 
 Dựa trên Cat Catch 2.7.4, giấy phép GPL-3.0 trong LICENSE.
 https://github.com/xifangczy/cat-catch/tree/33b21ba98995d01602cd289f082754fa00ccf042
-Bản tùy chỉnh ngày 29/12/2026 thêm giao diện tiếng Việt, gom đoạn video, tạo ảnh và tải DASH trực tiếp.
+Bản tùy chỉnh thêm giao diện tiếng Việt, gom đoạn video, tạo ảnh, tải DASH trực tiếp và quản lý khóa học SAPP.
 Thư viện và giấy phép xem trong lib/third-party-libraries.md.

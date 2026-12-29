@@ -284,3 +284,19 @@ function xbRemoveParts(parent,active){
   UItoggle();
   return true;
 }
+
+(async()=>{
+  const current=await chrome.tabs.query({active:true,currentWindow:true});
+  const source=current.find(t=>t.id===Number(new URLSearchParams(location.search).get("tabId")))||current[0];
+  if(!source?.url?.startsWith("https://lms-pro.sapp.edu.vn/courses/"))return;
+  const link=document.createElement("button");
+  link.textContent="SAPP   •   Quét và tải khóa học  →";
+  link.style.cssText="display:block;width:95%;margin:10px auto 0;padding:9px;background:#183d42;color:#80f4dc;border:1px solid #326b6d;border-radius:6px;cursor:pointer;font-weight:600";
+  link.onclick=async()=>{
+    const dest=chrome.runtime.getURL("sapp.html");
+    const existing=(await chrome.tabs.query({})).find(t=>t.url===dest);
+    if(existing){await chrome.tabs.update(existing.id,{active:true});await chrome.windows.update(existing.windowId,{focused:true});}
+    else await chrome.tabs.create({url:dest});
+  };
+  document.querySelector(".Tabs").after(link);
+})();

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XB Video • Khóa học SAPP</title>
+<link rel="stylesheet" href="css/sapp.css">
+<body>
+<header><div><img src="img/icon.png" width="32" height="32"><strong>XB Video</strong><span> / </span> SAPP Academy <small>3.2</small></div></header>
+<main>
+<h1 id="name">Khóa học SAPP</h1>
+<div class="top">
+<select id="course" aria-label="Khóa học đang mở"></select>
+<button id="scan">Quét khóa học</button><button id="section">Quét chương đang mở</button><button id="folder">Chọn thư mục</button>
+</div>
+<p id="dest">Chọn thư mục đích trên máy. Ví dụ E:\ACCA\F8\SAPP</p>
+<section class="summary">
+<div class="top"><b id="stats">Mở trang môn học trên SAPP để bắt đầu</b><span id="amount"></span></div>
+<progress max="100" value="0"></progress><div id="notice" role="status"></div>
+</section>
+<div class="actions top">
+<label><input type="checkbox" id="all"> Chọn tất cả</label>
+<select id="quality" aria-label="Chất lượng tối đa"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option><option value="9999">Cao nhất</option></select>
+<button id="start" class="primary">Tải đã chọn</button><button id="pause" disabled>Tạm dừng</button><button id="retry">Thử lại bài lỗi</button><button id="export">Xuất mục lục</button>
+</div>
+<div id="tree"></div>
+<p id="help">Chỉ tải các bài anh có quyền lưu. Giữ tab này và tab SAPP do tiện ích mở trong lúc chạy. Có thể dùng tab khác. Khi tiếp tục, video đã lưu được kiểm tra lại, video dở sẽ tải lại từ đầu. Mỗi lượt xử lý một video DASH không mã hóa, tối đa 512 MB đầu vào.</p>
+</main>
+<script src="lib/mpd-parser.min.js"></script><script type="module" src="js/sapp.mjs"></script>
+</body></html>
