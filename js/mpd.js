@@ -25,13 +25,13 @@ function init() {
     loadCSS();
     if (_url) {
         fetch(_url)
-            .then(response => response.text())
+            .then(response => { if(!response.ok) throw Error("HTTP "+response.status); return response.text(); })
             .then(function (text) {
                 // mpdContent = text;
                 // parseMPD(mpdContent);
                 parseMPD(text);
-                $("#mpd_url").text(_url).attr("href", _url);
-            });
+                $("#mpd_url").text(new URL(_url).hostname);
+            }).catch(()=>{$("#main").hide(); $("#loading").show().find(".optionBox").text("Không đọc được DASH. Mở lại video và chọn lại luồng.");});
     } else {
         $("#loading").hide();
         $("#mpdCustom").show();
@@ -75,7 +75,7 @@ function init() {
         m3u8Content += "#EXT-X-TARGETDURATION:" + items.targetDuration + "\n";
         m3u8Content += "#EXT-X-MEDIA-SEQUENCE:0\n";
         m3u8Content += "#EXT-X-PLAYLIST-TYPE:VOD\n";
-        m3u8Content += '#EXT-X-MAP:URI="' + items.segments[0].map.resolvedUri + '"\n';
+        m3u8Content += '#EXT-X-MAP:URI="' + items.segments[0].map?.resolvedUri + '"\n';
         for (let key in items.segments) {
             m3u8Content += "#EXTINF:" + items.segments[key].duration + ",\n"
             m3u8Content += items.segments[key].resolvedUri + "\n";
@@ -173,9 +173,9 @@ function showSegment(type, index) {
     for (let key in items.segments) {
         textarea += items.segments[key].resolvedUri + "\n\n";
     }
-    $("#media_file").html(textarea);
+    $("#media_file").val(textarea);
     $("#count").html(i18n("m3u8Info", [items.segments.length, secToTime(mpdJson.duration)]));
-    items.segments.length > 0 && $("#tips").html('initialization: <input type="text" value="' + items.segments[0].map.resolvedUri + '" spellcheck="false" readonly="readonly" class="width100">');
+    items.segments.length > 0 && $("#tips").html('initialization: <input type="text" value="' + items.segments[0].map?.resolvedUri + '" spellcheck="false" readonly="readonly" class="width100">');
     $("#info").html(getInfo(type));
 }
 
@@ -190,7 +190,7 @@ function xbDashUI(xml) {
         status.textContent="Luồng có bảo vệ nội dung. Hãy dùng tùy chọn tải của nhà cung cấp.";
         return;
     }
-    if (!$("#mpdAudioLists").val() || !$("#mpdVideoLists").val()) return;
+    if (!$("#mpdAudioLists").val() || !$("#mpdVideoLists").val()) { status.textContent="Không tìm thấy đủ hai luồng hình và tiếng riêng."; return; }
     btn.hidden=false;
     let controller;
     btn.onclick=async ()=>{
